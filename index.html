@@ -1,0 +1,112 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ternary Balance</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#173c39;font:15px system-ui,sans-serif}main{max-width:800px;margin:auto;padding:34px 16px 60px}header,.row,summary,button.item,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{justify-content:flex-start;margin-bottom:24px}h1,h2,.phrase,.number{font:normal 36px Georgia,serif;margin:0;letter-spacing:-1px}h2{font-size:28px}.eyebrow,small{font-size:11px;letter-spacing:1.7px;font-weight:650;text-transform:uppercase}header small{color:#96612a}section{position:relative;overflow:hidden;background:linear-gradient(120deg,#103d3a,#185450);color:#fffdf3;border-radius:22px;padding:26px;box-shadow:0 8px 24px #102e3015}svg{flex:none}#rose{position:absolute;right:-58px;top:-82px;width:270px;opacity:.24;pointer-events:none}section>*:not(svg){position:relative}button,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}button{background:none;border:0;padding:0;min-height:42px}textarea{display:block;background:#fffdf6;border:none;border-radius:12px;color:#163a36;padding:15px;width:100%;font:22px/1.35 Georgia;resize:vertical;min-height:70px}section small,.number,#state{color:#ffda93}#clear{font-size:14px;padding:0 6px}p{line-height:1.55}section p{color:#cbe0d9;font-size:13px;margin:9px 0 18px}.line{border-top:1px solid #ffffff30;padding:13px 0;overflow-wrap:anywhere}.line>div{min-width:0}.number{font-size:34px;flex:none}.phrase{font-size:23px;letter-spacing:0}.profile{font-size:13px;color:#cbe0d9;margin-top:5px}#state{font-weight:600;font-size:15px}summary{padding:14px 0;font-size:14px}summary:after{content:'＋'}details[open] summary:after{content:'−'}details{border-bottom:1px solid #d6d8cd}section details{border:0}section summary{padding-bottom:0;color:#e5efe9}#math{overflow-wrap:anywhere;font-size:14px;line-height:1.8}#key{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px;margin-bottom:16px}#key span{background:white;border-radius:5px;text-align:center;padding:7px 0}article{margin-top:32px}#count{color:#61726a;font-size:14px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}nav button{padding:0 13px;border:1px solid #c7cfc4;border-radius:30px;font-size:14px}nav button[aria-pressed=true]{background:#174740;color:white;border-color:transparent}.item{width:100%;text-align:left;border-bottom:1px solid #dcded4;padding:16px 2px}.item:hover{background:#eceee5}.item .phrase{font-size:20px;line-height:1.4}.source{font-size:12px;color:#63726a;margin-top:5px}.badge{background:#e3ebe2;color:#185748;font-size:16px;padding:8px 11px;border-radius:9px;white-space:nowrap;font-weight:600}.exact{color:#8c581b}footer{font-size:13px;color:#53665e;margin-top:25px}a{color:inherit}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #dba657}
+@media(max-width:520px){main{padding:20px 14px}h1{font-size:30px}header{margin-bottom:18px}section{padding:12px 17px 19px}nav button{font-size:13px;padding:0 10px}.item .phrase{font-size:18px}h2{font-size:25px}.phrase{font-size:21px}}
+@media(max-width:380px){header{gap:5px}header>svg{width:32px}h1{font-size:25px}}
+#tools{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+#tools>*{font:16px system-ui;min-width:0;width:100%;padding:11px 9px;color:inherit;background:#fffef9;border:1px solid #c7cfc4;border-radius:10px}
+#tools input{grid-column:1/-1}nav{margin:10px 0}#count{font-size:13px;white-space:nowrap}
+#more{width:100%;border-radius:12px;background:#174740;color:white;margin:16px 0}
+#list .item>div{min-width:0;overflow-wrap:anywhere}.source{line-height:1.5}.meta{margin:14px 0 2px;color:#52645d;font-size:13px}
+#refs{line-height:1.9}#refs a{display:block;padding:5px 0}
+@media(max-width:400px){article h2{font-size:22px}#count{font-size:12px}.badge{padding:7px;font-size:14px}}
+.rank{color:#8a591f;font-size:13px;font-weight:600;line-height:1.35;margin-bottom:4px}</style>
+<main><header><svg width="48" height="54" viewBox="0 0 48 54" fill="none" stroke="#996631" stroke-width="1.4"><path d="M24 2 46 15V40L24 52 2 40V15ZM2 15 24 28 46 15M24 28V52M24 2V27L2 40M24 27 46 40"/><circle cx="24" cy="27" r="12"/><circle cx="24" cy="27" r="4" fill="#996631"/></svg><div><small>English gematria</small><h1>Ternary Balance</h1></div><button id=share aria-label="Share calculator" style="margin-left:auto;width:44px;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v12h16V10h-2"/></svg></button></header>
+<section><svg id="rose" viewBox="-110 -110 220 220" fill="none" stroke="#f6cf86" stroke-width=".6"><ellipse rx="103" ry="45" transform="rotate(0)"/><ellipse rx="103" ry="45" transform="rotate(7.5)"/><ellipse rx="103" ry="45" transform="rotate(15)"/><ellipse rx="103" ry="45" transform="rotate(22.5)"/><ellipse rx="103" ry="45" transform="rotate(30)"/><ellipse rx="103" ry="45" transform="rotate(37.5)"/><ellipse rx="103" ry="45" transform="rotate(45)"/><ellipse rx="103" ry="45" transform="rotate(52.5)"/><ellipse rx="103" ry="45" transform="rotate(60)"/><ellipse rx="103" ry="45" transform="rotate(67.5)"/><ellipse rx="103" ry="45" transform="rotate(75)"/><ellipse rx="103" ry="45" transform="rotate(82.5)"/><ellipse rx="103" ry="45" transform="rotate(90)"/><ellipse rx="103" ry="45" transform="rotate(97.5)"/><ellipse rx="103" ry="45" transform="rotate(105)"/><ellipse rx="103" ry="45" transform="rotate(112.5)"/><ellipse rx="103" ry="45" transform="rotate(120)"/><ellipse rx="103" ry="45" transform="rotate(127.5)"/><ellipse rx="103" ry="45" transform="rotate(135)"/><ellipse rx="103" ry="45" transform="rotate(142.5)"/><ellipse rx="103" ry="45" transform="rotate(150)"/><ellipse rx="103" ry="45" transform="rotate(157.5)"/><ellipse rx="103" ry="45" transform="rotate(165)"/><ellipse rx="103" ry="45" transform="rotate(172.5)"/></svg>
+<div class=row><label for=input class=eyebrow>Ternary cube</label><button id=clear>Clear</button></div>
+<textarea id=input rows=2 maxlength=4000 placeholder="Enter a word or phrase…" spellcheck=false>God is = Love</textarea>
+<p>Use = or a new line to compare phrases.</p>
+<div aria-live=polite><div id=output></div><div id=state></div></div>
+<details id=work><summary>Show letter values</summary><div id=math></div></details></section>
+<details><summary>How the cube works</summary><p>Each letter sits on a 3 × 3 × 3 cube. A face center scores 1, an edge 2 and a corner 3. Only English letters count. Accents are stripped where possible.</p><div id=key></div><p>Number A through Z from 1 to 26. Write (13 + 4 × letter number) modulo 27 in base 3 with three digits. For each position, count how many digits differ from 1. Those three counts add up to the score.</p><p>Equal scores balance. A full match also has identical counts in each position. Word order has no effect.</p></details>
+<article><div class=row><h2>Balanced phrases</h2><span id=count aria-live=polite></span></div>
+<div class=source>Only consecutive passages. Tap a match to see the math.</div>
+<div id=tools><input type=search id=find placeholder="Search words, verses or sources" aria-label="Search matches">
+<select id=book aria-label="Source"><option value="">All sources</option></select>
+<select id=kind aria-label="Match type"><option value="">All matches</option><option value="full">Full matches</option><option value="Verse">Whole verses</option><option value="Phrase">Phrases</option><option value="Words">Words</option><option value="total">Equal totals only</option></select></div>
+<nav aria-label="Quick filters"></nav><label style="display:flex;align-items:center;gap:8px;min-height:42px"><input id=strict type=checkbox style="accent-color:#174740;width:19px;height:19px">No connecting words</label><div id=note class=meta></div><div id=list></div><button id=more hidden>Show more</button></article>
+<footer><details><summary>How are matches ranked?</summary><p>Full matches come first. The rank reflects how directly the passages express a shared teaching, a meaningful contrast or a spiritual relationship. The first 20 were chosen by hand. The rest use a language model to compare meaning and shared spiritual themes, with adjustments for context, repeated wording and incomplete phrases.</p><p>Rank is interpretive and stays the same when you filter. The number on the right is the cube total. Equal totals without a full match are unranked.</p></details><details><summary>What was screened?</summary><p>All 31,102 verses of the 66-book King James Bible were compared by their three cube counts. Identical letter strings were counted once, using the first reference. Only consecutive verses within the same chapter qualify. Romans 12:9–10 is the only whole-verse pair left in the collection.</p>
+<p>Each pair appears together in the cited edition, in reading order. The only allowed gap is a single connecting word such as “and” or “but”. It is shown beside the reference and excluded from the two scores. Select “No connecting words” for pairs separated only by punctuation or spacing.</p>
+<p>Pairs that rearrange the same words are excluded. L marks a line in the linked plain-text edition. Some excerpts come from commentary or notes.</p><div id=refs></div></details></footer></main>
+<script>
+const $=id=>document.getElementById(id), input=$('input')
+const profile=s=>[...s.normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase()].reduce((a,c)=>a.map((x,i)=>x+Number(((13+4*(c.charCodeAt(0)-64))%27).toString(3).padStart(3,'0')[i]!='1')),[0,0,0]),sum=v=>v.reduce((a,b)=>a+b,0),score=s=>sum(profile(s)),same=a=>new Set(a.map(String)).size===1
+function el(tag,parent,str='',cls=''){let x=document.createElement(tag);x.className=cls;x.textContent=str;parent.append(x);return x}
+for(let c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')el('span',$('key'),c+' '+score(c))
+function render(){
+let parts=input.value.split(/[=\n]/).map(s=>s.trim()).filter(Boolean),totals=[],profiles=[]
+$('output').replaceChildren();$('math').replaceChildren()
+for(let s of parts){
+let letters=s.normalize('NFD').replace(/[^a-zA-Z]/g,'').toUpperCase()
+if(!letters)continue
+let v=profile(letters),n=sum(v);totals.push(n);profiles.push(v)
+let line=el('div',$('output'),'','line'),left=el('div',line)
+el('div',left,s,'phrase');el('div',left,v.join(' + ')+' = '+n,'profile');el('div',line,n,'number')
+el('p',$('math'),[...letters].map(c=>c+'('+score(c)+')').join(' + ')+' = '+n)
+}
+$('work').hidden=!totals.length
+$('state').textContent=!totals.length?'Enter English letters to begin':totals.length===1?'Total score · '+totals[0]:same(totals)?'✓ Balanced'+(same(profiles)?' · Full match':' · Equal totals'):'Unequal · '+(Math.max(...totals)-Math.min(...totals))+' points apart'
+}
+input.oninput=render;$('clear').onclick=()=>{input.value='';render();input.focus()}
+
+const rows=[], search=$('find'),book=$('book'),kind=$('kind'),list=$('list')
+let filtered=[],pos=0,quick='All',sources={},loaded=false
+function addRow(id,cat,title,typ,ref,p,full=true,rank=0,theme="",bridge=""){
+ rows.push({id,cat,title,typ,ref,p,full,rank,theme,bridge,search:[theme,title,cat,ref,...p].join(' ').toLowerCase()})
+}
+function page(){
+ const frag=document.createDocumentFragment()
+ for(const z of filtered.slice(pos,pos+24)){
+  let b=el('button',frag,'','item'),div=el('div',b)
+  if(z.full)el('div',div,'#'+z.rank.toLocaleString('en-US')+(z.theme?'  ·  '+z.theme:''),'rank')
+  el('div',div,z.p.join(' = '),'phrase')
+  let source=el('div',div,z.ref,'source')
+  if(z.bridge)el('span',source,' · Joined by “'+z.bridge+'”')
+  if(z.full)el('span',source,' · Full match','exact')
+  el('span',b,score(z.p[0])+' ↗','badge')
+  b.onclick=()=>{input.value=z.p.join(' = ');$('work').open=false;render();window.scrollTo(0,0)}
+  pos++
+ }
+ list.append(frag);$('more').hidden=pos>=filtered.length
+}
+function filter(){
+ const strictMode=$('strict').checked
+ const query=search.value.trim().toLowerCase(),k=kind.value
+ filtered=rows.filter(z=>(!strictMode||!z.bridge)&&(!book.value||book.value===z.id)&&(quick==='All'||quick===z.cat||quick==='Terms'&&z.typ==='Words'||quick==='Full matches'&&z.full)&&(!k||k==='full'&&z.full||k==='total'&&!z.full||k===z.typ)&&(!query||z.search.includes(query)))
+ for(let b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.textContent===quick)
+ $('count').textContent=filtered.length.toLocaleString('en-US')+(filtered.length===1?' match':' matches')
+ list.replaceChildren();pos=0;page()
+ $('note').textContent=!loaded?'Loading the collection…':filtered.length?'':'No matches. Try another phrase or clear the filters.'
+}
+for(let k of ['All','Bible','Hermetic','Tao','Buddhist','Terms','Full matches'])el('button',document.querySelector('nav'),k).onclick=()=>{quick=k;if(k!=='Full matches')book.value='';kind.value='';if(k==='All')search.value='';filter()}
+book.onchange=()=>{if(quick!=='Full matches')quick='All';filter()}
+kind.onchange=()=>{if(quick==='Full matches')quick='All';filter()}
+$('strict').onchange=filter;search.oninput=filter;$('more').onclick=page
+async function loadCollection(){
+ try{
+ const res=await fetch('matches.json?v=5')
+ if(!res.ok)throw Error()
+ const [src,items]=await res.json()
+ let groups={}
+ for(let [id,[cat,title]] of Object.entries(src).sort((a,b)=>a[1][0].localeCompare(b[1][0])||a[1][1].localeCompare(b[1][1]))){
+  if(!groups[cat]){groups[cat]=el('optgroup',book);groups[cat].label=cat}
+  el('option',groups[cat],title).value=id
+  let link=el('a',$('refs'),title+' ↗')
+  link.href=id==='kjv'?'https://github.com/thiagobodruk/bible/blob/master/json/en_kjv.json':id==='bom'?'https://github.com/bcbooks/scriptures-json/blob/master/book-of-mormon.json':'https://www.gutenberg.org/cache/epub/'+id+'/pg'+id+'.txt'
+  link.target='_blank';link.rel='noopener'
+ }
+ for(const [id,typ,r,a,t,b,rank,theme,bridge,...rest] of items){
+  const [cat,title]=src[id]
+  addRow(id,cat,title,typ,(id==='kjv'?'KJV':title)+' · '+r+(t?' & '+t:'')+(typ==='Verse'?' · Whole verses':''),[a,b,...rest],rank>0,rank,theme,bridge)
+ }
+ rows.sort((a,b)=>Number(b.full)-Number(a.full)||a.rank-b.rank)
+ loaded=true;filter()
+ }catch(e){$('note').textContent='The collection did not load. Reload to try again.'}
+}
+$('share').onclick=async()=>{
+ const url=new URL('./',location.href).href
+ if(navigator.share)try{await navigator.share({title:document.title,url});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);alert('Link copied')}catch{prompt('Copy this link',url)}
+}
+render();filter();loadCollection()
+</script></html>
